@@ -7,7 +7,7 @@ import { closeModal, setModalActionButtons } from './modal.js';
 import { createTrackingEntry, recordSkuEvent, getTiHiString, captureUndoState, logEntry } from './session.js';
 import { updatePayoutDisplay } from './payout.js';
 import { saveState } from './storage.js';
-import { renderSkuTags, deleteSku } from './sku.js';
+import { renderSkuTags, deleteSku, normalizeSku, isValidSku } from './sku.js';
 
 export function renderTable() {
   dom.trackerRows.innerHTML = '';
@@ -198,13 +198,13 @@ function attachSkuSquareLongPress(el, sku) {
 
 function openEditSkuModal(sku) {
   dom.modalTitle.innerText = "Edit / Delete SKU";
-  dom.modalBody.innerHTML = `<div class="modal-sku-label">Current SKU</div><div class="modal-sku-number">${sku}</div><div style="text-align:left; margin-bottom:12px;"><label style="font-size:13px; font-weight:bold; margin-bottom:4px;">Change SKU Number (3 digits)</label><input type="text" id="modal-edit-sku-input" maxlength="3" value="${sku}" pattern="\\d{3}" inputmode="numeric" style="margin-bottom:0;"></div><button id="modal-delete-sku-btn" class="danger" style="margin-top:10px; width:100%;">🗑️ Delete SKU</button>`;
+  dom.modalBody.innerHTML = `<div class="modal-sku-label">Current SKU</div><div class="modal-sku-number">${sku}</div><div style="text-align:left; margin-bottom:12px;"><label style="font-size:13px; font-weight:bold; margin-bottom:4px;">Change SKU</label><input type="text" id="modal-edit-sku-input" value="${sku}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-bottom:0;"></div><button id="modal-delete-sku-btn" class="danger" style="margin-top:10px; width:100%;">🗑️ Delete SKU</button>`;
   dom.modalConfirmBtn.className = "success";
   dom.modalConfirmBtn.innerText = "Save Changes";
   setModalActionButtons({ showConfirm: true, showSecondary: false });
   dom.modalConfirmBtn.onclick = () => {
-    const newSkuVal = document.getElementById('modal-edit-sku-input').value.trim();
-    if (/^\d{3}$/.test(newSkuVal)) {
+    const newSkuVal = normalizeSku(document.getElementById('modal-edit-sku-input').value);
+    if (isValidSku(newSkuVal)) {
       if (newSkuVal !== sku && state.skus.includes(newSkuVal)) {
         alert("SKU " + newSkuVal + " already exists!");
         return;
@@ -221,7 +221,7 @@ function openEditSkuModal(sku) {
       closeModal();
       saveState();
     } else {
-      alert("Please enter the last 3 digits of a SKU.");
+      alert("Please enter a SKU using only letters and numbers.");
     }
   };
   document.getElementById('modal-delete-sku-btn').onclick = () => {

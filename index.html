@@ -65,7 +65,7 @@
     <button class="theme-toggle-icon" onclick="document.body.classList.toggle('light-theme'); localStorage.setItem('lpt_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');" type="button" aria-label="Toggle light dark mode">🌓</button>
   </div>
   <div id="error-message-2" class="error-msg"></div>
-  <input type="text" id="sku-input" maxlength="3" placeholder="Add SKU" pattern="\d{3}" inputmode="numeric">
+  <input type="text" id="sku-input" placeholder="Add SKU" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
   <button id="btn-add-sku">Add SKU to List</button>
   <div class="sku-list">
     <div id="sku-tags"></div>
@@ -95,7 +95,7 @@
   </div>
 
   <div class="add-sku-bar">
-    <input type="text" id="mid-sku-input" maxlength="3" placeholder="New SKU (3 digits)" pattern="\d{3}" inputmode="numeric">
+    <input type="text" id="mid-sku-input" placeholder="New SKU" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
     <button id="btn-mid-add-sku">+ Add SKU</button>
   </div>
   

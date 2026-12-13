@@ -473,6 +473,7 @@ body.light-theme #pallet-pct {
   margin-bottom: 15px;
 }
 .sku-tag-badge {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   background: var(--badge-bg);
@@ -522,6 +523,7 @@ body.light-theme #pallet-pct {
 }
 .tracker-table td:last-child { border-right: none; }
 .sku-square {
+  overflow-wrap: anywhere;
   background: var(--badge-bg);
   color: var(--text-color);
   padding: 6px 10px;
@@ -762,6 +764,7 @@ body.light-theme .so-stat-box .big-val {
   margin-bottom: 2px;
 }
 .modal-sku-number {
+  overflow-wrap: anywhere;
   font-size: 42px;
   font-weight: bold;
   color: var(--primary);

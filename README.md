@@ -18,7 +18,7 @@ This was my first real app. I built it back when I was a lumper and we got paid 
 ## What it does
 
 - Starts a work session with optional worker name, door number, and sender's box count.
-- Lets you add 3-digit SKUs and track counts per SKU.
+- Lets you add SKUs (any mix of letters and numbers, any length) and track counts per SKU.
 - Supports:
   - full pallet counts (`+1 pallet`)
   - unique/partial pallet counts (custom Ti/Hi)

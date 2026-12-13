@@ -7,8 +7,19 @@ import { saveState } from './storage.js';
 import { appendTrackerRow, renderTable } from './tracker.js';
 import { showError } from './main.js';
 
-export function addSkuToList(val) {
-  if (/^\d{3}$/.test(val)) {
+// A SKU can be any mix of letters and numbers, any length. Letters are
+// stored in capitals so "ab12" and "AB12" count as the same SKU.
+export function normalizeSku(val) {
+  return String(val == null ? '' : val).trim().toUpperCase();
+}
+
+export function isValidSku(val) {
+  return /^[A-Z0-9]+$/.test(val);
+}
+
+export function addSkuToList(rawVal) {
+  const val = normalizeSku(rawVal);
+  if (isValidSku(val)) {
     if (!state.skus.includes(val)) {
       state.skus.push(val);
       state.trackingData[val] = createTrackingEntry();
@@ -20,7 +31,7 @@ export function addSkuToList(val) {
     }
     return true;
   } else {
-    showError('error-message-2', 'Please enter exactly 3 digits for the SKU.');
+    showError('error-message-2', 'Please enter a SKU using only letters and numbers.');
     return false;
   }
 }

@@ -125,7 +125,7 @@ export function startNewSessionWithPreviousSkus(workerNameValue, doorValue, reco
   state.manifestBoxes = manifestBoxesValue;
   state.manifestPallets = 0;
   state.startTime = Date.now();
-  state.skus = record.skus ? [...record.skus] : [];
+  state.skus = record.skus ? record.skus.map(String) : [];
   state.trackingData = {};
   state.skus.forEach(sku => {
     state.trackingData[sku] = createTrackingEntry();
@@ -143,7 +143,7 @@ export function restorePreviousDoorSession(record) {
   state.manifestBoxes = record.manifestBoxes || 0;
   state.manifestPallets = record.manifestPallets || 0;
   state.startTime = record.timestamp || Date.now();
-  state.skus = record.skus ? [...record.skus] : [];
+  state.skus = record.skus ? record.skus.map(String) : [];
   state.trackingData = record.trackingData ? JSON.parse(JSON.stringify(record.trackingData)) : {};
   normalizeTrackingData();
   state.activityLogs = Array.isArray(record.activityLogs) && record.activityLogs.length > 0
