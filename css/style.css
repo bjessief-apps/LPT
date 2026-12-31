@@ -44,7 +44,9 @@ body {
   min-height: 100vh;
   transition: background-color 0.2s, color 0.2s;
 }
+html:has(body.light-theme) { background-color: #f0f0eb; }
 @media (max-width: 768px) {
+  html:has(body.light-theme),
   body.light-theme {
     background-color: #e8e8e2;
   }
@@ -284,6 +286,9 @@ button:hover { background-color: var(--primary-hover); }
 button.success { background-color: var(--success); color: #06161a; }
 button.secondary { background-color: rgba(255,255,255,0.08); color: var(--text-color); border: 1px solid rgba(255,255,255,0.15); }
 button.danger { background-color: var(--danger); }
+body.light-theme button.success { color: #ffffff; }
+body.light-theme button.secondary { background-color: #ffffff; border-color: var(--border-color); }
+body.light-theme .error-msg { color: var(--danger); }
 button:active { opacity: 0.8; }
 .btn-skip-option {
   background-color: #ffffff;
@@ -308,6 +313,8 @@ button:active { opacity: 0.8; }
   background: transparent;
   color: #d7faff;
 }
+body.light-theme .text-link-btn { color: var(--primary); }
+body.light-theme .text-link-btn:hover { color: var(--primary-hover); }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
@@ -428,7 +435,7 @@ input[type=number] {
 }
 body.light-theme #box-pct,
 body.light-theme #pallet-pct {
-  color: #2f8f46;
+  color: #26783a;
 }
 /* Activity Ticker Bar */
 .activity-ticker {
@@ -622,7 +629,7 @@ body.light-theme #pallet-pct {
 }
 .btn-pallet {
   background-color: var(--primary);
-  color: white;
+  color: var(--bg-color);
   border: none;
   padding: 6px 10px;
   border-radius: 4px;
